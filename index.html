@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somali Disease Early Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-virus"></i>
+                <h1>Somali Disease Early Detection</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#diagnose">Diagnose</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#login" class="btn-login">Login</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Early Detection Saves Lives</h2>
+                <p>AI-powered symptom analysis for common diseases in Somalia. Get instant risk assessment and recommendations.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>5,000+</h3>
+                        <p>Successful Diagnoses</p>
+                    </div>
+                    <div class="stat">
+                        <h3>15+</h3>
+                        <p>Diseases Detected</p>
+                    </div>
+                    <div class="stat">
+                        <h3>98%</h3>
+                        <p>User Satisfaction</p>
+                    </div>
+                </div>
+                <a href="#diagnose" class="btn-primary">Start Diagnosis <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image">
+                <img src="images/health-images.png " alt="Healthcare in Somalia">
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Enter Symptoms</h3>
+                    <p>Describe your symptoms using simple terms</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Analysis</h3>
+                    <p>Our system analyzes symptoms using advanced AI</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-diagnoses"></i>
+                    </div>
+                    <h3>Get Results</h3>
+                    <p>Receive risk assessment and recommendations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnosis Section -->
+    <section id="diagnose" class="diagnosis">
+        <div class="container">
+            <h2 class="section-title">Symptom Checker</h2>
+            <div class="diagnosis-container">
+                <div class="symptom-input">
+                    <h3>Enter Your Symptoms</h3>
+                    <p>Select all symptoms you're experiencing</p>
+                    
+                    <div class="symptom-search">
+                        <input type="text" id="symptom-search" placeholder="Search for symptoms...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <div class="common-symptoms">
+                        <h4>Common Symptoms</h4>
+                        <div class="symptom-tags">
+                            <span class="symptom-tag" data-symptom="fever">Fever <i class="fas fa-plus"></i></span>
+                            <span class="symptom-tag" data-symptom="headache">Headache <i class="fas fa-plus"></i></span>
+                            <span class="symptom-tag" data-symptom="cough">Cough <i class="fas fa-plus"></i></span>
+                            <span class="symptom-tag" data-symptom="vomiting">Vomiting <i class="fas fa-plus"></i></span>
+                            <span class="symptom-tag" data-symptom="diarrhea">Diarrhea <i class="fas fa-plus"></i></span>
+                            <span class="symptom-tag" data-symptom="fatigue">Fatigue <i class="fas fa-plus"></i></span>
+                            <span class="symptom-tag" data-symptom="muscle-pain">Muscle Pain <i class="fas fa-plus"></i></span>
+                            <span class="symptom-tag" data-symptom="rash">Skin Rash <i class="fas fa-plus"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-symptoms">
+                        <h4>Your Symptoms</h4>
+                        <div id="selected-symptoms-list" class="selected-list">
+                            <!-- Selected symptoms will appear here -->
+                        </div>
+                    </div>
+                    
+                    <button id="analyze-btn" class="btn-primary">Analyze Symptoms <i class="fas fa-stethoscope"></i></button>
+                </div>
+                
+                <div class="results-panel">
+                    <div class="results-placeholder">
+                        <i class="fas fa-microscope"></i>
+                        <h3>Analysis Results Will Appear Here</h3>
+                        <p>Enter your symptoms and click "Analyze Symptoms" to get started</p>
+                    </div>
+                    
+                    <div class="results-content hidden">
+                        <div class="risk-level">
+                            <h3>Risk Assessment</h3>
+                            <div class="risk-indicator">
+                                <span class="risk-low">Low Risk</span>
+                                <!-- This will be dynamically set to risk-low, risk-medium, or risk-high -->
+                            </div>
+                        </div>
+                        
+                        <div class="predicted-diseases">
+                            <h3>Possible Conditions</h3>
+                            <div class="disease-list">
+                                <div class="disease-item">
+                                    <h4>Malaria</h4>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill" style="width: 78%"></div>
+                                    </div>
+                                    <span class="probability">78%</span>
+                                </div>
+                                <div class="disease-item">
+                                    <h4>Dengue Fever</h4>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span class="probability">45%</span>
+                                </div>
+                                <div class="disease-item">
+                                    <h4>Common Cold</h4>
+                                    <div class="probability-bar">
+                                        <div class="probability-fill" style="width: 22%"></div>
+                                    </div>
+                                    <span class="probability">22%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h3>Recommendations</h3>
+                            <div class="recommendation-list">
+                                <div class="recommendation">
+                                    <i class="fas fa-home"></i>
+                                    <div>
+                                        <h4>Home Care</h4>
+                                        <p>Rest, drink plenty of fluids, and take paracetamol for fever</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation">
+                                    <i class="fas fa-hospital"></i>
+                                    <div>
+                                        <h4>Medical Attention</h4>
+                                        <p>Visit a healthcare facility if symptoms worsen or persist for more than 3 days</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Diseases Section -->
+    <section class="common-diseases">
+        <div class="container">
+            <h2 class="section-title">Common Diseases in Somalia</h2>
+            <div class="disease-cards">
+                <div class="disease-card">
+                    <div class="disease-icon malaria">
+                        <i class="fas fa-mosquito"></i>
+                    </div>
+                    <h3>Malaria</h3>
+                    <p>Spread by mosquitoes, symptoms include fever, chills, and headache</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="disease-card">
+                    <div class="disease-icon cholera">
+                        <i class="fas fa-tint-slash"></i>
+                    </div>
+                    <h3>Cholera</h3>
+                    <p>Waterborne disease causing severe diarrhea and dehydration</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="disease-card">
+                    <div class="disease-icon dengue">
+                        <i class="fas fa-virus"></i>
+                    </div>
+                    <h3>Dengue Fever</h3>
+                    <p>Viral illness with high fever, severe headache, and joint pain</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="disease-card">
+                    <div class="disease-icon tb">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <h3>Tuberculosis</h3>
+                    <p>Bacterial infection that mainly affects the lungs</p>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="reports">
+        <div class="container">
+            <h2 class="section-title">Previous Reports</h2>
+            <div class="reports-container">
+                <div class="reports-list">
+                    <div class="report-item">
+                        <div class="report-date">
+                            <span class="day">15</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="report-details">
+                            <h3>Malaria Detection</h3>
+                            <p>Fever, Headache, Fatigue</p>
+                            <span class="risk-level risk-medium">Medium Risk</span>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-view">View Details</button>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-date">
+                            <span class="day">10</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="report-details">
+                            <h3>Common Cold</h3>
+                            <p>Cough, Runny Nose, Sore Throat</p>
+                            <span class="risk-level risk-low">Low Risk</span>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-view">View Details</button>
+                        </div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-date">
+                            <span class="day">05</span>
+                            <span class="month">Jun</span>
+                        </div>
+                        <div class="report-details">
+                            <h3>Dengue Fever</h3>
+                            <p>High Fever, Severe Headache, Muscle Pain</p>
+                            <span class="risk-level risk-high">High Risk</span>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn-view">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="reports-summary">
+                    <h3>Health Summary</h3>
+                    <div class="summary-stats">
+                        <div class="summary-stat">
+                            <h4>Total Diagnoses</h4>
+                            <span class="stat-value">12</span>
+                        </div>
+                        <div class="summary-stat">
+                            <h4>High Risk Cases</h4>
+                            <span class="stat-value">2</span>
+                        </div>
+                        <div class="summary-stat">
+                            <h4>Most Common</h4>
+                            <span class="stat-value">Malaria</span>
+                        </div>
+                    </div>
+                    <div class="health-tips">
+                        <h4>Prevention Tips</h4>
+                        <ul>
+                            <li>Use mosquito nets while sleeping</li>
+                            <li>Drink only clean, purified water</li>
+                            <li>Wash hands regularly with soap</li>
+                            <li>Avoid close contact with sick people</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About This Project</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>The Somali Disease Early Detection System is an AI-powered tool designed to help identify common diseases in Somalia at an early stage. Our goal is to improve healthcare access and awareness, especially in rural areas with limited medical facilities.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-bullseye"></i>
+                            <div>
+                                <h3>Early Detection</h3>
+                                <p>Identify diseases before they become critical</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>
+                                <h3>Accessible</h3>
+                                <p>Works on basic smartphones with limited internet</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-language"></i>
+                            <div>
+                                <h3>Multilingual</h3>
+                                <p>Available in Somali and English</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80" alt="Healthcare workers in Somalia">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-shield-virus"></i>
+                        <h2>Somali Disease Early Detection</h2>
+                    </div>
+                    <p>AI-powered early detection system for common diseases in Somalia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#diagnose">Diagnose</a></li>
+                        <li><a href="#reports">Reports</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Mogadishu, Somalia</li>
+                        <li><i class="fas fa-phone"></i> +252 61 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@somalidisease.org</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Emergency Contacts</h3>
+                    <ul>
+                        <li>Ambulance: 999</li>
+                        <li>Ministry of Health: +252 61 555 1234</li>
+                        <li>WHO Somalia: +252 61 777 8888</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Somali Disease Early Detection System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+   
+
+    
+</body>
+</html>
